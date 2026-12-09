@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-01 — Extract frozen CTransPath features for Visium spots (Protocol B).
+01 — Extract frozen CTransPath features for Visium spots (matched abundance benchmark).
 
 One forward pass per sample; writes one CSV per (sample, cell_type) with
 matching labels (same patch geometry as BEACON UNI: 128×128 center crop).

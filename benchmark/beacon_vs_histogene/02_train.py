@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-02 — Train HisToGene-B (log1p-MSE abundance) on the 6 train slides.
+02 — Train HisToGene (log1p-MSE abundance) on the 6 train slides.
 
 Two independent models: Tumor_EGFR and Mac_EREG.
 Visium N~4k: bf16 + gradient checkpointing (a800 recommended).
@@ -174,7 +174,7 @@ def main() -> None:
         else [args.cell_type]
     )
     for ct in targets:
-        print(f"\n===== HisToGene-B train: {ct} =====", flush=True)
+        print(f"\n===== HisToGene train: {ct} =====", flush=True)
         train_one(cfg, ct)
         if torch.cuda.is_available():
             torch.cuda.empty_cache()

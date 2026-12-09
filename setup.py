@@ -2,7 +2,7 @@ from setuptools import find_packages, setup
 
 setup(
     name="beacon-pathology",
-    version="0.1.0",
+    version="1.0.0",
     description="BEACON: Attention-based cross-modal decoding of spatial onco-niches from H&E",
     packages=find_packages(),
     python_requires=">=3.9",

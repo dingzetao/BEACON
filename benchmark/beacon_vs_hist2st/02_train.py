@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-02 — Train Hist2ST-B (log1p-MSE abundance) on the 6 train slides.
+02 — Train Hist2ST (log1p-MSE abundance) on the 6 train slides.
 
 Two independent models: Tumor_EGFR and Mac_EREG.
 
@@ -221,7 +221,7 @@ def main() -> None:
         else [args.cell_type]
     )
     for ct in targets:
-        print(f"\n===== Hist2ST-B train: {ct} =====", flush=True)
+        print(f"\n===== Hist2ST train: {ct} =====", flush=True)
         train_one(cfg, ct)
         if torch.cuda.is_available():
             torch.cuda.empty_cache()

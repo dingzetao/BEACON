@@ -2,8 +2,8 @@
 """
 01 — Train UNI+MLP on 6 train slides (offline UNI CSVs); predict all 8 slides.
 
-Matches BEACON (gat_*_t6p2.py):
-  - features: encoder/uni_v1/.../{internal}_UNI_features.csv
+Matches BEACON training:
+  - features: data/features/<niche>/{internal_name}_UNI_features.csv
   - log1p + MSE, Adam lr=1e-4, weight_decay=1e-5, seed=1, epochs=300
   - one optimizer step per train sample per epoch (same loop structure as GAT)
   - no graph / GAT

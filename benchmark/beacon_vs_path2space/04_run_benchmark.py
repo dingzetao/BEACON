@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-04 — Benchmark BEACON vs Path2Space-B against cell2location ground truth.
+04 — Benchmark BEACON vs Path2Space against cell2location ground truth.
 
 Prerequisites (compute node):
   01_extract_ctranspath_features.py
@@ -82,7 +82,7 @@ def plot_spot_scatter(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="BEACON vs Path2Space-B benchmark")
+    parser = argparse.ArgumentParser(description="BEACON vs Path2Space benchmark")
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
 
@@ -129,10 +129,10 @@ def main():
                 p2s["spot_id"] = p2s["spot_id"].astype(str)
                 merged_p = gt.merge(p2s, on="spot_id", how="inner")
                 if len(merged_p) >= 10:
-                    method_runs.append(("Path2Space-B", merged_p, "path2space_pred"))
+                    method_runs.append(("Path2Space", merged_p, "path2space_pred"))
                 else:
                     print(
-                        f"  [!] {paper_name}: only {len(merged_p)} matched spots (Path2Space-B)"
+                        f"  [!] {paper_name}: only {len(merged_p)} matched spots (Path2Space)"
                     )
             else:
                 print(f"  [!] missing {p2s_csv}")

@@ -1,8 +1,8 @@
 # BEACON
 
-**BEACON** (**B**ladder cancer **E**valuation via **A**ttention-based **C**ross-modal **O**nco-**N**iche) maps routine H&E histology to spatial abundances of Tumor_EGFR and Mac_EREG niche states for ICB risk stratification in muscle-invasive bladder cancer (MIBC).
+**BEACON** (**B**ladder cancer **E**valuation via **A**ttention-based **C**ross-modal **O**nco-**N**iche) maps routine H&E images to spatial abundances of the Tumor_EGFR and Mac_EREG niche states.
 
-This repository provides a clean demo of the BEACON computational pipeline.
+This directory is **version 1.0.0**, the code release for the manuscript. It contains the model, the fixed 6/2 training setup, leave-one-slide-out, leave-one-dataset-out, the within-slide coordinate shuffle, identically retrained Visium baselines, and the English inference GUI.
 
 **Authors**
 
@@ -12,159 +12,142 @@ Zetao Ding<sup>1,#</sup>, Renjie Wang<sup>1,#</sup>, Haodong Chi<sup>1,#</sup>, 
 <sup>2</sup> Department of Urology, Institute of Molecular Medicine, Renji Hospital, Shanghai Jiao Tong University School of Medicine, Shanghai, China  
 
 <sup>#</sup> These authors contributed equally.  
-<sup>\*</sup> Corresponding authors.
-
-**Corresponding authors**
-
-- Zhixian Yao, Ph.D. — [yzxbrooklyn@sjtu.edu.cn](mailto:yzxbrooklyn@sjtu.edu.cn)  
-- Zhihong Liu, Ph.D., Prof. — [drzhihongliu@sjtu.edu.cn](mailto:drzhihongliu@sjtu.edu.cn)
-
-For data access requests, see [`data/README.md`](data/README.md).
+<sup>\*</sup> Corresponding authors: Zhixian Yao ([yzxbrooklyn@sjtu.edu.cn](mailto:yzxbrooklyn@sjtu.edu.cn)), Zhihong Liu ([drzhihongliu@sjtu.edu.cn](mailto:drzhihongliu@sjtu.edu.cn)).
 
 ## Overview
 
 ```
-H&E Visium spots ──► frozen UNI encoder ──► 1024-d patch embeddings
-                                              │
-cell2location abundances ─────────────────────┘
-                                              │
-                         k-NN spatial graph + GAT–MLP head
-                                              │
-                    spot abundance / dense heatmap / TMA inference
+H&E patch (128 px, resized to 224)
+        │
+        ▼
+frozen UNI_v1 (1024-d, ImageNet normalization)
+        │
+        ▼
+k = 6 spatial graph  →  GAT abundance head  →  expm1 abundance
 ```
 
-Pipeline steps:
+1. Extract frozen UNI features on Visium-centered patches and attach cell2location labels (`scripts/01_extract_uni_features.py`).
+2. Optionally reuse those embeddings for Mac_EREG by swapping the abundance column (`scripts/02_relabel_features.py`).
+3. Train the GAT head (`scripts/03_train_gat.py`).
+4. Dense Visium or TMA inference (`scripts/04_infer_visium_dense.py`, `scripts/05_infer_tma.py`).
 
-1. **Feature extraction** – crop Visium-centered H&E patches, encode with frozen UNI (via [TRIDENT](https://github.com/mahmoodlab/TRIDENT)), attach cell2location abundance labels  
-2. **Relabeling (optional)** – reuse UNI embeddings and swap the abundance target (e.g. Tumor_EGFR → Mac_EREG)  
-3. **GAT training** – train a graph-attention abundance head on offline feature CSVs  
-4. **Visium dense inference** – sliding-window UNI + GAT heatmaps on whole H&E images  
-5. **TMA / clinical inference** – apply the trained model to tissue-microarray cores
+Fixed split in the example configs:
 
-Example Visium split used in the configs:
-
-- **Train:** ST1, ST2, ST3, BC_B1, BC_C1, BC_D1  
-- **Val:** ST4, BC_A1  
+- **Train:** ST1, ST2, ST3, BC_B1, BC_C1, BC_D1
+- **Validation:** ST4, BC_A1
 
 ## Repository layout
 
 ```
-BEACON/
-├── beacon/                 # core Python package
-│   ├── models.py           # SpatialGATAbundanceHead
-│   ├── features.py         # UNI extraction + relabel
-│   ├── graph.py            # k-NN graph construction
-│   ├── train.py            # training helpers
-│   ├── evaluate.py         # metrics + scatter plots
-│   └── infer.py            # dense / TMA inference
-├── scripts/                # CLI entry points
-├── configs/                # YAML examples
-├── benchmark/              # Visium Protocol B baselines (see benchmark/README.md)
-├── gui/                    # NiceGUI inference workbench
-├── data/                   # user data (not tracked; see data/README.md)
-└── outputs/                # run outputs (not tracked)
+beacon/          SpatialGATAbundanceHead, graphs, training, metrics, inference
+scripts/         command-line pipeline
+configs/         example_Tumor_EGFR.yaml, example_Mac_EREG.yaml, toy_demo.yaml
+evaluation/      LOOCV, LODO, ShuffledCoord
+benchmark/       Path2Space, HisToGene, Hist2ST, UNI-MLP
+gui/             English inference interface
+data/            local inputs (not tracked; see data/README.md)
+outputs/         local runs (not tracked)
 ```
 
-## Benchmarks (Protocol B)
+Parameter-to-file notes are in [`METHODS_CONSISTENCY.md`](METHODS_CONSISTENCY.md).
 
-Spot-level H&E → abundance comparison vs **Hist2ST-B**, **HisToGene-B**, **Path2Space-B**, and **UNI+MLP** on the same Visium split and cell2location labels. Details: [`benchmark/README.md`](benchmark/README.md).
-
-Edit local paths in `benchmark/configs/*.yaml` before running. Prepared tensors, logs, and heavy result trees are gitignored.
-
-## Inference GUI
-
-Local NiceGUI workbench for dense Tumor_EGFR / Mac_EREG heatmaps (path-based input on the compute server). See [`GUI_README.md`](GUI_README.md).
-
-```bash
-pip install -r requirements-gui.txt
-# from repo root, on a GPU node with TRIDENT/UNI available:
-python -m gui
-```
-
-Point the UI at your GAT checkpoint paths (defaults assume a lab layout under `decoder/gat_seed/...`, which is not shipped here).
 ## Installation
 
 ```bash
-git clone https://github.com/dingzetao/BEACON.git BEACON
+git clone https://github.com/dingzetao/BEACON.git
 cd BEACON
+git checkout v1.0.0
 conda create -n beacon python=3.10 -y
 conda activate beacon
 pip install -r requirements.txt
 ```
 
-Additional notes:
+Training and the toy demo need PyTorch, PyTorch Geometric, and the scientific Python stack.
 
-- **Training / toy demo** only needs PyTorch + PyTorch Geometric + scientific Python stack.  
-- **Feature extraction / dense / TMA inference** additionally require [TRIDENT](https://github.com/mahmoodlab/TRIDENT) and UNI weights (follow TRIDENT docs for setup and license).
+Feature extraction and dense or TMA inference also need [TRIDENT](https://github.com/mahmoodlab/TRIDENT) and a licensed UNI_v1 checkpoint.
 
-## Quick start (toy smoke test, no UNI required)
+The GUI has a separate dependency list: `pip install -r requirements-gui.txt`.
+
+## Quick start
+
+The toy run uses synthetic features. It does not load UNI and it is not the manuscript training budget (`input_dim` 64, 50 epochs).
 
 ```bash
 python scripts/make_toy_demo.py
 python scripts/03_train_gat.py --config configs/toy_demo.yaml
 ```
 
-This writes synthetic `*_UNI_features.csv` files, trains a small GAT head, and saves:
+## Manuscript training
 
-- `outputs/toy_demo/gat_abundance_head.pth`
-- `outputs/toy_demo/metrics.csv`
-- `outputs/toy_demo/evaluation_figures/`
-
-## Full pipeline (real Visium + TMA)
-
-Edit the placeholder paths in:
-
-- `configs/example_Tumor_EGFR.yaml`
-- `configs/example_Mac_EREG.yaml`
-
-Then run:
+Edit the placeholder paths in `configs/example_Tumor_EGFR.yaml` and `configs/example_Mac_EREG.yaml`, then:
 
 ```bash
-# Tumor_EGFR
 python scripts/01_extract_uni_features.py --config configs/example_Tumor_EGFR.yaml
 python scripts/03_train_gat.py --config configs/example_Tumor_EGFR.yaml
 python scripts/04_infer_visium_dense.py --config configs/example_Tumor_EGFR.yaml
 python scripts/05_infer_tma.py --config configs/example_Tumor_EGFR.yaml
 
-# Mac_EREG (reuse UNI embeddings; relabel abundances)
 python scripts/02_relabel_features.py --config configs/example_Mac_EREG.yaml
 python scripts/03_train_gat.py --config configs/example_Mac_EREG.yaml
 python scripts/04_infer_visium_dense.py --config configs/example_Mac_EREG.yaml
 python scripts/05_infer_tma.py --config configs/example_Mac_EREG.yaml
 ```
 
-### Expected feature CSV format
+Each `{sample}_UNI_features.csv` has `sample_id`, `spot_id`, `x`, `y`, `label` (original-scale abundance), and `feature_vector` (JSON list of UNI values).
 
-Each `{sample}_UNI_features.csv` contains:
+### Hyperparameters
 
-| column | description |
+These values are the manuscript settings. Both niches use the same budget. The example YAMLs set `epochs: 300`, `seed: 1`, and `k_neighbors: 6`.
+
+| Item | Setting |
 |---|---|
-| `sample_id` | sample name |
-| `spot_id` | Visium barcode |
-| `x`, `y` | spot pixel coordinates |
-| `label` | cell2location abundance for Tumor_EGFR or Mac_EREG (original scale) |
-| `feature_vector` | JSON list of UNI embedding values |
+| Patch / stride | 128 / 128 |
+| UNI input | resize 224, ImageNet mean and standard deviation, frozen UNI_v1, 1024-d |
+| Graph | 6 nearest neighbors on spot or window centers, no self-loops |
+| GAT | 1024 → 64 × 4 heads, dropout 0.3, ELU → 256 → 128 × 1 head, dropout 0.2, ELU |
+| MLP head | 128 → 32, LayerNorm, ReLU → 1, then ReLU |
+| Target | log1p during training, expm1 at evaluation |
+| Loss / optimizer | MSE, Adam, learning rate 1e-4, weight decay 1e-5 |
+| Seed / epochs | 1 / 300 |
+| Early stopping | none on the validation or test slides |
+| Dense mask | drop windows with less than 10% tissue |
+| Split | train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; validation ST4, BC_A1 |
 
-In the YAML configs, set `target_column` to the abundance column name in your cell2location table (examples use `q05cell_abundance_w_sf_Tumor_EGFR` / `q05cell_abundance_w_sf_Mac_EREG`).
+The GAT definition is `beacon.models.SpatialGATAbundanceHead`.
 
-### Model defaults
+## LOOCV, LODO, and ShuffledCoord
 
-| setting | value |
-|---|---|
-| Patch size / stride | 128 × 128 |
-| Encoder | frozen UNI_v1 (1024-d) |
-| Spatial graph | 6-NN on spot / window centers |
-| GAT | 4-head → 128-d, then MLP → scalar |
-| Target transform | `log1p` (inverse `expm1` at inference) |
-| Loss / optimizer | MSE + Adam (`lr=1e-4`, `wd=1e-5`) |
-| Epochs | 300 |
+Instructions and commands are in [`evaluation/README.md`](evaluation/README.md).
+
+```bash
+python -m evaluation.loocv --niche both
+python -m evaluation.lodo --niche both
+python -m evaluation.shuffled_coord --niche both
+```
+
+ShuffledCoord changes only the coordinates used to build each slide graph: (x, y) are permuted inside the slide before k-NN. Features, labels, architecture, and the 6/2 split stay the same. Both niches run for 300 epochs.
+
+## Matched Visium baselines
+
+Path2Space, HisToGene, Hist2ST, and UNI-MLP are retrained on the same slides and the same cell2location Tumor_EGFR / Mac_EREG labels. See [`benchmark/README.md`](benchmark/README.md). Summary metric tables are under each method’s `results/` folder.
+
+## GUI
+
+From the repository root:
+
+```bash
+pip install -r requirements-gui.txt
+PYTHONPATH=gui python -m src
+```
+
+The server listens on port 8088. See [`gui/README.md`](gui/README.md). The interface labels the niches Tumor_EGFR and Mac_EREG.
+
+## Code availability
+
+Version **1.0.0** (`VERSION`, `setup.py`) is the version to cite for this manuscript.
+
+For data access, see [`data/README.md`](data/README.md).
 
 ## License
 
-This demo code is released for academic research. UNI / TRIDENT and any clinical images remain subject to their original licenses and institutional approvals. Patient-level images and clinical metadata are **not** included in this repository.
-
-## Acknowledgements
-
-- [UNI](https://github.com/mahmoodlab/UNI) / [TRIDENT](https://github.com/mahmoodlab/TRIDENT) pathology foundation models  
-- [PyTorch Geometric](https://pytorch-geometric.readthedocs.io/)  
-- cell2location for spatial cell-type deconvolution
+MIT. See [`LICENSE`](LICENSE). UNI, TRIDENT, and third-party baselines remain under their own licenses.

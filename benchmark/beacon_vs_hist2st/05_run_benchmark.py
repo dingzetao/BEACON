@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-05 — Benchmark BEACON vs Hist2ST-B against cell2location ground truth.
+05 — Benchmark BEACON vs Hist2ST against cell2location ground truth.
 
 Prerequisites:
   01_prepare_visium.py
@@ -81,7 +81,7 @@ def plot_spot_scatter(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="BEACON vs Hist2ST-B benchmark")
+    parser = argparse.ArgumentParser(description="BEACON vs Hist2ST benchmark")
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
 
@@ -128,9 +128,9 @@ def main():
                 hist["spot_id"] = hist["spot_id"].astype(str)
                 merged_h = gt.merge(hist, on="spot_id", how="inner")
                 if len(merged_h) >= 10:
-                    method_runs.append(("Hist2ST-B", merged_h, "hist2st_pred"))
+                    method_runs.append(("Hist2ST", merged_h, "hist2st_pred"))
                 else:
-                    print(f"  [!] {paper_name}: only {len(merged_h)} matched spots (Hist2ST-B)")
+                    print(f"  [!] {paper_name}: only {len(merged_h)} matched spots (Hist2ST)")
             else:
                 print(f"  [!] missing {hist_csv}")
 

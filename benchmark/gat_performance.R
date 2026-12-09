@@ -1,5 +1,5 @@
 # ==============================================================================
-# Protocol B method comparison — same visual language as original gat_performance.R
+# Matched Visium abundance benchmark — bubble heatmap (fill = Pearson r, text = value)
 # (bubble heatmap: fill = Pearson r, text = value)
 #
 # Layout:
@@ -22,7 +22,8 @@ library(readr)
 # ------------------------------------------------------------------------------
 # 1. Paths (edit ROOT if needed)
 # ------------------------------------------------------------------------------
-ROOT <- "/dssg/home/acct-drzhihongliu/drzhihongliu-user2/script/spatial_transcriptome/pathospatial_model/benchmark"
+# Run this script from the benchmark/ directory.
+ROOT <- normalizePath(".", winslash = "/", mustWork = TRUE)
 
 paths <- list(
   path2space = file.path(ROOT, "beacon_vs_path2space/results/metrics_summary.csv"),
@@ -33,7 +34,7 @@ paths <- list(
 OUT_PDF <- file.path(ROOT, "GAT_Performance.pdf")
 
 # ------------------------------------------------------------------------------
-# 2. Collect BEACON + three Protocol-B baselines (Pearson means only)
+# 2. Collect BEACON + three identically retrained baselines (Pearson means only)
 # ------------------------------------------------------------------------------
 # BEACON is duplicated in each pairwise summary → take once
 beacon <- read_csv(paths$path2space, show_col_types = FALSE) %>%
@@ -41,15 +42,15 @@ beacon <- read_csv(paths$path2space, show_col_types = FALSE) %>%
 
 dat <- bind_rows(
   beacon,
-  read_csv(paths$path2space, show_col_types = FALSE) %>% filter(method == "Path2Space-B"),
-  read_csv(paths$histogene,  show_col_types = FALSE) %>% filter(method == "HisToGene-B"),
-  read_csv(paths$hist2st,    show_col_types = FALSE) %>% filter(method == "Hist2ST-B")
+  read_csv(paths$path2space, show_col_types = FALSE) %>% filter(method == "Path2Space"),
+  read_csv(paths$histogene,  show_col_types = FALSE) %>% filter(method == "HisToGene"),
+  read_csv(paths$hist2st,    show_col_types = FALSE) %>% filter(method == "Hist2ST")
 )
 
 # ------------------------------------------------------------------------------
 # 3. Build Sample-like column labels: Method_Train / Method_Test
 # ------------------------------------------------------------------------------
-method_levels <- c("BEACON", "Path2Space-B", "HisToGene-B", "Hist2ST-B")
+method_levels <- c("BEACON", "Path2Space", "HisToGene", "Hist2ST")
 
 df_long <- dat %>%
   mutate(

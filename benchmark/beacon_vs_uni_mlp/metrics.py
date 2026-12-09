@@ -1,4 +1,4 @@
-"""Shared abundance metrics (aligned with BEACON / Path2Space-B benchmarks)."""
+"""Shared abundance metrics (aligned with BEACON / Path2Space benchmarks)."""
 
 from __future__ import annotations
 

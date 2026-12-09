@@ -2,7 +2,7 @@
 """
 01 — Prepare Visium slides as HisToGene tensors (flatten patches / coords / labels).
 
-Prefer converting from Hist2ST-B prepared/*.pt when available (no TIF re-crop).
+Prefer converting from Hist2ST prepared/*.pt when available (no TIF re-crop).
 Fallback: crop from H&E.
 
 Writes:
@@ -23,7 +23,7 @@ from dataset_visium import convert_from_hist2st_pt, prepare_one_sample
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prepare Visium for HisToGene-B")
+    parser = argparse.ArgumentParser(description="Prepare Visium for HisToGene")
     parser.add_argument("--config", required=True)
     parser.add_argument(
         "--force-from-he",

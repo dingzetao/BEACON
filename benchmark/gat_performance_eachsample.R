@@ -1,7 +1,7 @@
 # ==============================================================================
 # Per-sample Pearson bubble plots (same style as original gat_performance.R)
 #
-# For each of 4 methods (BEACON, Path2Space-B, HisToGene-B, Hist2ST-B):
+# For each of 4 methods (BEACON, Path2Space, HisToGene, Hist2ST):
 #   x = 8 slides  Train_* (6) + Val_* (2)
 #   y = Tumor Pearson | Mac Pearson
 #   one PDF per method  (no interactive Rplot / print)
@@ -23,7 +23,8 @@ library(stringr)
 # ------------------------------------------------------------------------------
 # 1. Paths
 # ------------------------------------------------------------------------------
-ROOT <- "/dssg/home/acct-drzhihongliu/drzhihongliu-user2/script/spatial_transcriptome/pathospatial_model/benchmark"
+# Run this script from the benchmark/ directory.
+ROOT <- normalizePath(".", winslash = "/", mustWork = TRUE)
 
 paths <- list(
   path2space = file.path(ROOT, "beacon_vs_path2space/results/metrics_per_sample.csv"),
@@ -51,9 +52,9 @@ sample_order <- c(
 
 method_specs <- list(
   list(name = "BEACON",       file_tag = "BEACON"),
-  list(name = "Path2Space-B", file_tag = "Path2Space-B"),
-  list(name = "HisToGene-B",  file_tag = "HisToGene-B"),
-  list(name = "Hist2ST-B",    file_tag = "Hist2ST-B")
+  list(name = "Path2Space", file_tag = "Path2Space"),
+  list(name = "HisToGene",  file_tag = "HisToGene"),
+  list(name = "Hist2ST",    file_tag = "Hist2ST")
 )
 
 # ------------------------------------------------------------------------------

@@ -6,68 +6,75 @@ __pycache__/
 dist/
 build/
 
-# Environments
+# Environments and secrets
 .venv/
 venv/
 .env
 .conda/
+*.pem
 
 # Jupyter
 .ipynb_checkpoints/
 
-# Data & outputs (keep directory placeholders only)
+# Editors and agent metadata
+.idea/
+.vscode/
+.cursor/
+*.swp
+.DS_Store
+
+# Data and run outputs (keep placeholders only)
 data/**
 !data/README.md
 !data/**/.gitkeep
 outputs/**
 !outputs/.gitkeep
+gui/outputs/**
+!gui/outputs/.gitkeep
 
-# Model weights / large arrays
+# Weights, prepared tensors, and large arrays
 *.pth
 *.pt
+*.bin
+*.ckpt
 *.npy
-*.tif
-*.tiff
-*.svs
-*.ndpi
+*.npz
 *.pkl
 *.pickle
 *.h5
 *.h5ad
-*.ckpt
+*.onnx
 
-# OS / IDE
-.DS_Store
-.idea/
-.vscode/
-*.swp
-
-# ---------------------------------------------------------------------------
-# Benchmark runtime artifacts (keep scripts/configs; ignore local run outputs)
-# ---------------------------------------------------------------------------
-benchmark/istar/
-benchmark/beacon_vs_istar/
-benchmark/**/prepared/
-benchmark/**/logs/
-benchmark/**/weights/
-benchmark/**/__pycache__/
-
-# Large result trees; allow small metrics tables only
-benchmark/beacon_vs_*/results/**
-!benchmark/beacon_vs_*/results/
-!benchmark/beacon_vs_*/results/metrics_summary.csv
-!benchmark/beacon_vs_*/results/metrics_per_sample.csv
-
-# iStar-only config (if present locally)
-benchmark/configs/benchmark_visium.yaml
-
-# ---------------------------------------------------------------------------
-# GUI runtime / local demo images
-# ---------------------------------------------------------------------------
-gui/WSI_data/
-gui_runs/
-gui/**/__pycache__/
+# Whole-slide and histology images
+*.tif
+*.tiff
+*.svs
+*.ndpi
+*.mrxs
+*.scn
 *.jpg
 *.jpeg
 *.png
+*.bmp
 !benchmark/figures/**
+!benchmark/figures/**/**
+
+# Scheduler logs
+*.out
+*.err
+logs/
+**/logs/
+
+# Benchmark runtime artifacts (scripts, configs, and small metric tables stay)
+benchmark/**/prepared/
+benchmark/**/weights/
+benchmark/**/results/**
+!benchmark/**/results/
+!benchmark/**/results/metrics_summary.csv
+!benchmark/**/results/metrics_per_sample.csv
+
+# Local GUI demo slides
+gui/WSI_data/
+gui/model/*.bin
+gui/model/*.pth
+gui/model/*.pt

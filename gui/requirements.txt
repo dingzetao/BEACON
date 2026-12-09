@@ -1,0 +1,10 @@
+numpy
+opencv-python-headless
+matplotlib
+pandas
+scikit-learn
+torch
+torchvision
+torch-geometric
+nicegui>=2.5.0
+pillow

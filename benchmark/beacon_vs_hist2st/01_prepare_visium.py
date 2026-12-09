@@ -22,7 +22,7 @@ from dataset_visium import prepare_one_sample
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Prepare Visium for Hist2ST-B")
+    parser = argparse.ArgumentParser(description="Prepare Visium for Hist2ST")
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
 

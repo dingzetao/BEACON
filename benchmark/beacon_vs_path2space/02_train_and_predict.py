@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-02 — Train Path2Space-B MLP abundance heads on 6 train slides; predict all 8 slides.
+02 — Train Path2Space MLP abundance heads on 6 train slides; predict all 8 slides.
 
 Training recipe (Path2Space-like):
   Adam lr=1e-4, dropout=0.2, MSE on log1p, max epochs=200
@@ -260,7 +260,7 @@ def predict_df(model: AbundanceMLP, df: pd.DataFrame, device: torch.device) -> p
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Train/predict Path2Space-B MLP")
+    parser = argparse.ArgumentParser(description="Train/predict Path2Space MLP")
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
 

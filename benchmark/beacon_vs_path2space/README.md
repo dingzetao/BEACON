@@ -1,61 +1,29 @@
-# Path2Space-B vs BEACON (Protocol B)
+# CTransPath + MLP vs BEACON
 
-Fair comparator: **CTransPath (frozen) + MLP** retrained on the same bladder Visium
-split and cell2location Tumor_EGFR / Mac_EREG labels as BEACON. See `PROTOCOL_B.md`.
-
-**Do not run these jobs on the login node** — use a GPU compute allocation.
+Frozen CTransPath embeddings and an MLP, retrained on the same bladder Visium split and the same Tumor_EGFR / Mac_EREG labels as BEACON. See `../MATCHED_BENCHMARK.md`.
 
 ## Setup
 
-1. Download CTransPath weights (`ctranspath.pth`) from  
-   https://doi.org/10.5281/zenodo.20174301  
-   and place at (or edit YAML):
+1. Download `ctranspath.pth` from <https://doi.org/10.5281/zenodo.20174301> and place it at `weights/ctranspath.pth` (or edit the YAML).
+2. Install `timm` in addition to the BEACON stack.
+3. Config: `../configs/benchmark_path2space.yaml`.
 
-   `benchmark/beacon_vs_path2space/weights/ctranspath.pth`
+The MLP uses Adam (lr 1e-4, weight decay 1e-5), dropout 0.2, and a maximum of 100 epochs. Early stopping watches a holdout drawn from the training slides only, then the MLP is retrained on all training spots for the selected epoch. ST4 and BC_A1 are never used to tune the head.
 
-2. Dependencies (same env as BEACON + `timm`):
+## Run
 
-   ```bash
-   pip install timm opencv-python-headless torch torchvision torch-geometric scikit-learn scipy pyyaml tqdm pandas matplotlib
-   ```
-
-3. Config: `../configs/benchmark_path2space_b.yaml`
-
-## Run order (compute node)
+From this directory, on a GPU node:
 
 ```bash
-cd /path/to/pathospatial_model/benchmark/beacon_vs_path2space
-CFG=../configs/benchmark_path2space_b.yaml
-
-# 1) CTransPath features for all 8 slides (both niche labels)
-# 在GPU上运行 python 01_extract_ctranspath_features.py --config "$CFG"
-sbatch slurm_CTransPath.slurm
-
-# 2) Train MLP on 6 train slides; predict train + val (all 8)
+CFG=../configs/benchmark_path2space.yaml
+python 01_extract_ctranspath_features.py --config "$CFG"
 python 02_train_and_predict.py --config "$CFG"
-
-# 3) BEACON spot predictions (existing UNI CSVs + GAT weights)
 python 03_collect_beacon_spots.py --config "$CFG"
-
-# 4) Metrics + scatter plots (primary = val: ST4, BC_A1)
 python 04_run_benchmark.py --config "$CFG"
 ```
 
-## Outputs
+## Shipped tables
 
-| Path | Content |
-|---|---|
-| `results/ctranspath_features/{Tumor_EGFR,Mac_EREG}/*.csv` | 768-d embeddings + labels |
-| `results/weights/{Tumor_EGFR,Mac_EREG}_mlp.pth` | Path2Space-B heads |
-| `results/path2space_spots/{sample}_{cell_type}.csv` | Path2Space-B predictions |
-| `results/beacon_spots/{sample}_{cell_type}.csv` | BEACON predictions |
-| `results/metrics_per_sample.csv` | Pearson / Spearman / … per slide |
-| `results/metrics_summary.csv` | Means by split × method × niche |
-| `results/scatter_plots/` | Spatial maps |
+`results/metrics_summary.csv` and `results/metrics_per_sample.csv`. The CSV method label is `Path2Space`.
 
-## Notes
-
-- Patch geometry matches BEACON UNI (`128×128` spot crops → resize 224 for CTransPath).
-- Loss: MSE on `log1p` abundance; inference uses `expm1` (same as BEACON).
-- MLP recipe (Path2Space-like): `lr=1e-4`, `dropout=0.2`, `epochs≤200`, early stop on **train-internal** spot holdout Pearson (`patience=50`), then retrain on all train spots for `best_epoch`. Never uses `ST4` / `BC_A1` for tuning.
-- Primary paper table: **val** rows only (`ST4`, `BC_A1`).
+Spot crops are 128 px, resized to 224 for CTransPath. The loss is MSE on log1p abundance; metrics use expm1.

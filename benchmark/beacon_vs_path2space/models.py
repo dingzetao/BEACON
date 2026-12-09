@@ -1,4 +1,4 @@
-"""Path2Space-B models: frozen CTransPath encoder + MLP abundance head."""
+"""Path2Space models: frozen CTransPath encoder + MLP abundance head."""
 
 from __future__ import annotations
 

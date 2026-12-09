@@ -1,0 +1,96 @@
+# Matched Visium abundance benchmark.
+# Same eight slides and cell2location niche labels as BEACON.
+# Train: ST1, ST2, ST3, BC_B1, BC_C1, BC_D1
+# Val:   ST4, BC_A1
+# project_root is the repository root. Paths below are relative to it.
+# internal_name is the feature-CSV stem. It defaults to the paper alias.
+# If your CSVs use study IDs, set internal_name to that stem (see data/README.md):
+#   ST1 BCB1_0128, ST2 11.30T1, ST3 121T2, ST4 113BC,
+#   BC_A1 GEO_A1, BC_B1 GEO_B1, BC_C1 GEO_C1, BC_D1 GEO_D1.
+
+project_root: .
+
+output_dir: benchmark/beacon_vs_path2space/results
+
+train_samples: [ST1, ST2, ST3, BC_B1, BC_C1, BC_D1]
+val_samples: [ST4, BC_A1]
+
+path2space:
+  ctranspath_weights: benchmark/beacon_vs_path2space/weights/ctranspath.pth
+  patch_size: 128
+  batch_size: 64
+  seed: 42
+  # MLP max epochs. Early stopping uses a train-internal spot holdout and never ST4 or BC_A1.
+  epochs: 100
+  lr: 0.0001
+  weight_decay: 0.00001
+  mlp_batch_size: 256
+  mlp_hidden: [512, 256, 64]
+  dropout: 0.2
+  early_stop_frac: 0.2
+  early_stop_patience: 80
+
+targets:
+  Tumor_EGFR:
+    cell2location_column: q05cell_abundance_w_sf_Tumor_EGFR
+    cell2location_column_legacy: q05cell_abundance_w_sf_tumor_CD59
+    beacon_weights: outputs/Tumor_EGFR/gat_abundance_head.pth
+    beacon_feature_dir: data/features/Tumor_EGFR
+  Mac_EREG:
+    cell2location_column: q05cell_abundance_w_sf_Mac_EREG
+    cell2location_column_legacy: q05cell_abundance_w_sf_Mφ_SOD2
+    beacon_weights: outputs/Mac_EREG/gat_abundance_head.pth
+    beacon_feature_dir: data/features/Mac_EREG
+
+samples:
+  - paper_name: ST1
+    internal_name: ST1
+    he_image: data/images/ST1.tif
+    positions_csv: data/positions/ST1_tissue_positions.csv
+    deconv_csv: data/deconv/ST1_cell_abundance.csv
+
+  - paper_name: ST2
+    internal_name: ST2
+    he_image: data/images/ST2.tif
+    positions_csv: data/positions/ST2_tissue_positions.csv
+    deconv_csv: data/deconv/ST2_cell_abundance.csv
+
+  - paper_name: ST3
+    internal_name: ST3
+    he_image: data/images/ST3.tif
+    positions_csv: data/positions/ST3_tissue_positions.csv
+    deconv_csv: data/deconv/ST3_cell_abundance.csv
+
+  - paper_name: ST4
+    internal_name: ST4
+    he_image: data/images/ST4.tif
+    positions_csv: data/positions/ST4_tissue_positions.csv
+    deconv_csv: data/deconv/ST4_cell_abundance.csv
+
+  - paper_name: BC_B1
+    internal_name: BC_B1
+    he_image: data/images/BC_B1.jpg
+    positions_csv: data/positions/BC_B1_tissue_positions.csv
+    deconv_csv: data/deconv/BC_B1_cell_abundance.csv
+
+  - paper_name: BC_C1
+    internal_name: BC_C1
+    he_image: data/images/BC_C1.jpg
+    positions_csv: data/positions/BC_C1_tissue_positions.csv
+    deconv_csv: data/deconv/BC_C1_cell_abundance.csv
+
+  - paper_name: BC_D1
+    internal_name: BC_D1
+    he_image: data/images/BC_D1.jpg
+    positions_csv: data/positions/BC_D1_tissue_positions.csv
+    deconv_csv: data/deconv/BC_D1_cell_abundance.csv
+
+  - paper_name: BC_A1
+    internal_name: BC_A1
+    he_image: data/images/BC_A1.jpg
+    positions_csv: data/positions/BC_A1_tissue_positions.csv
+    deconv_csv: data/deconv/BC_A1_cell_abundance.csv
+
+gatraining:
+  input_dim: 1024
+  k_neighbors: 6

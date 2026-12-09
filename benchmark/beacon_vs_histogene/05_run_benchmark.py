@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-05 — Benchmark BEACON vs HisToGene-B against cell2location ground truth.
+05 — Benchmark BEACON vs HisToGene against cell2location ground truth.
 
 Primary table = val_samples (ST4, BC_A1).
 """
@@ -75,7 +75,7 @@ def plot_spot_scatter(
 
 
 def main():
-    parser = argparse.ArgumentParser(description="BEACON vs HisToGene-B benchmark")
+    parser = argparse.ArgumentParser(description="BEACON vs HisToGene benchmark")
     parser.add_argument("--config", required=True)
     args = parser.parse_args()
 
@@ -122,9 +122,9 @@ def main():
                 htg["spot_id"] = htg["spot_id"].astype(str)
                 merged_h = gt.merge(htg, on="spot_id", how="inner")
                 if len(merged_h) >= 10:
-                    method_runs.append(("HisToGene-B", merged_h, "histogene_pred"))
+                    method_runs.append(("HisToGene", merged_h, "histogene_pred"))
                 else:
-                    print(f"  [!] {paper_name}: only {len(merged_h)} matched spots (HisToGene-B)")
+                    print(f"  [!] {paper_name}: only {len(merged_h)} matched spots (HisToGene)")
             else:
                 print(f"  [!] missing {htg_csv}")
 

@@ -1,4 +1,4 @@
-"""Shared abundance metrics (aligned with decoder/gat_seed/gat_*_t6p2.py)."""
+"""Shared abundance metrics (aligned with beacon.evaluate)."""
 
 from __future__ import annotations
 

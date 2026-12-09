@@ -22,18 +22,16 @@ Feature files should be named `{sample}_UNI_features.csv` (for example `ST1_UNI_
 
 ## What to put here
 
-| Content | How it is produced | Commit to GitHub? |
-|---|---|---|
-| Toy features (`data/toy/`) | `python scripts/make_toy_demo.py` | No |
-| Real UNI feature CSVs | `scripts/01_extract_uni_features.py` / `02_relabel_features.py` | No |
-| TMA core images | Your local de-arrayed H&E cores | No |
-| Raw Visium H&E / positions / cell2location tables | Your study data | No (keep outside the repo or only in a private local config) |
+| Content | How it is produced |
+|---|---|
+| Toy features (`data/toy/`) | `python scripts/make_toy_demo.py` |
+| UNI feature CSVs | `scripts/01_extract_uni_features.py` / `02_relabel_features.py` |
+| TMA core images | Local de-arrayed H&E cores |
+| Visium H&E / positions / cell2location tables | Study data used by the YAML configs |
 
-The paths in `configs/example_Tumor_EGFR.yaml` and `configs/example_Mac_EREG.yaml` are placeholders (`/path/to/...`). Point them to your own files when running the full pipeline locally.
+The paths in `configs/example_Tumor_EGFR.yaml` and `configs/example_Mac_EREG.yaml` are placeholders (`/path/to/...`). Point them to your local files before running the full pipeline.
 
 ## Data availability
-
-Raw clinical images, Visium inputs, and processed feature tables used in the manuscript are **not** distributed in this repository (patient privacy / institutional restrictions).
 
 For academic collaboration or data access requests related to the study, please contact the corresponding authors:
 
@@ -41,3 +39,33 @@ For academic collaboration or data access requests related to the study, please 
 - Zhihong Liu, Ph.D., Prof. — [drzhihongliu@sjtu.edu.cn](mailto:drzhihongliu@sjtu.edu.cn)
 
 Please include your name, affiliation, and intended use in the email.
+
+## Paper aliases and study-ID file stems
+
+Example configs and the evaluation runners use the paper sample names. If a feature file was exported under a study ID, the runners also accept that stem.
+
+| Paper name | Study-ID stem | Role in the fixed split |
+|---|---|---|
+| ST1 | BCB1_0128 | Train |
+| ST2 | 11.30T1 | Train |
+| ST3 | 121T2 | Train |
+| ST4 | 113BC | Validation |
+| BC_B1 | GEO_B1 | Train |
+| BC_C1 | GEO_C1 | Train |
+| BC_D1 | GEO_D1 | Train |
+| BC_A1 | GEO_A1 | Validation |
+
+In-house sections are ST1–ST4. Public sections (GSE171351) are BC_A1–BC_D1.
+
+## Benchmark inputs
+
+The matched Visium benchmark configs expect additional local paths under `data/`:
+
+```
+data/images/          H&E images named ST1.tif, ST2.tif, ... BC_A1.jpg
+data/positions/       tissue position tables
+data/deconv/          cell2location abundance tables
+data/features/        UNI feature CSVs used by BEACON and UNI-MLP
+```
+
+Point `benchmark/configs/*.yaml` at your own files before running.

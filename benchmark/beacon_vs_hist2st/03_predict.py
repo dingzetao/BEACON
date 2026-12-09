@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-03 — Predict all 8 slides with trained Hist2ST-B checkpoints.
+03 — Predict all 8 slides with trained Hist2ST checkpoints.
 
 Writes:
   {output_dir}/hist2st_spots/{paper_name}_{cell_type}.csv

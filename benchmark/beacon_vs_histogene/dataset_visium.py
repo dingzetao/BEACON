@@ -58,7 +58,7 @@ def _embed_grid(grid: np.ndarray, n_pos: int) -> np.ndarray:
 
 
 def convert_from_hist2st_pt(hist2st_pt: Path, out_pt: Path, n_pos: int = 128) -> dict:
-    """Reuse Hist2ST-B prepared CHW patches → HisToGene flatten format."""
+    """Reuse Hist2ST prepared CHW patches → HisToGene flatten format."""
     d = torch.load(hist2st_pt, map_location="cpu", weights_only=False)
     patches = d["patches"]  # N,3,H,W in [0,1]
     n, c, h, w = patches.shape

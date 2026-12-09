@@ -1,10 +1,8 @@
-# HisToGene (vendored)
+# HisToGene modules
 
-Source: [maxpmx/HisToGene](https://github.com/maxpmx/HisToGene) (MIT).
+Vendored from [maxpmx/HisToGene](https://github.com/maxpmx/HisToGene) (MIT) for the matched abundance benchmark.
 
-Local files used by HisToGene-B:
+- `transformer.py` — ViT, with optional gradient checkpointing
+- `vis_model.py` — Lightning module
 
-- `transformer.py` — ViT (+ optional gradient checkpointing)
-- `vis_model.py` — `HisToGene` Lightning module
-
-Upstream clone may fail behind the cluster proxy; these files are vendored for the benchmark.
+The abundance training loop lives in `../beacon_vs_histogene/`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-03 — Predict all 8 slides with trained HisToGene-B checkpoints.
+03 — Predict all 8 slides with trained HisToGene checkpoints.
 
 Writes:
   {output_dir}/histogene_spots/{paper_name}_{cell_type}.csv
