@@ -1,4 +1,4 @@
-"""Train the Tumor_EGFR ShuffledCoord model on the manuscript 6/2 split."""
+"""Train the Tumor_EGFR ShuffledCoord model on the fixed 6/2 split."""
 
 import sys
 from pathlib import Path

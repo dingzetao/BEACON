@@ -2,7 +2,7 @@
 
 **BEACON** (**B**ladder cancer **E**valuation via **A**ttention-based **C**ross-modal **O**nco-**N**iche) maps routine H&E images to spatial abundances of the Tumor_EGFR and Mac_EREG niche states.
 
-This directory is **version 1.0.0**, the code release for the manuscript. It contains the model, the fixed 6/2 training setup, leave-one-slide-out, leave-one-dataset-out, the within-slide coordinate shuffle, identically retrained Visium baselines, and the English inference GUI.
+Official code repository accompanying the study. **Version 1.0.0** provides the model implementation, fixed 6/2 training and evaluation, leave-one-slide-out and leave-one-dataset-out runners, the within-slide coordinate-shuffle ablation, identically retrained Visium baselines, and an English inference GUI.
 
 **Authors**
 
@@ -31,10 +31,25 @@ k = 6 spatial graph  →  GAT abundance head  →  expm1 abundance
 3. Train the GAT head (`scripts/03_train_gat.py`).
 4. Dense Visium or TMA inference (`scripts/04_infer_visium_dense.py`, `scripts/05_infer_tma.py`).
 
-Fixed split in the example configs:
+## Evaluation designs
 
-- **Train:** ST1, ST2, ST3, BC_B1, BC_C1, BC_D1
-- **Independent test:** ST4, BC_A1
+Three complementary protocols share the same architecture and training budget.
+
+**1. Fixed 6/2 split (primary head-to-head comparison)**
+
+- **Train:** ST1, ST2, ST3, BC_B1, BC_C1, BC_D1  
+- **Held-out test:** ST4, BC_A1  
+
+Configs use `train_samples` / `test_samples`. Baselines in `benchmark/` follow the same split.
+
+**2. Leave-one-slide-out (LOOCV)**
+
+Eight folds. Each fold trains on seven slides and scores the remaining held-out test slide. No fold uses the held-out slide for early stopping or hyperparameter search.
+
+**3. Leave-one-dataset-out (LODO)**
+
+- `ST_to_BC`: train ST1–ST4, test BC_A1–D1  
+- `BC_to_ST`: train BC_A1–D1, test ST1–ST4  
 
 ## Repository layout
 
@@ -45,11 +60,9 @@ configs/         example_Tumor_EGFR.yaml, example_Mac_EREG.yaml, toy_demo.yaml
 evaluation/      LOOCV, LODO, ShuffledCoord
 benchmark/       Path2Space, HisToGene, Hist2ST, UNI-MLP
 gui/             English inference interface
-data/            local inputs (not tracked; see data/README.md)
-outputs/         local runs (not tracked)
+data/            local inputs (see data/README.md)
+outputs/         local runs
 ```
-
-Parameter-to-file notes are in [`METHODS_CONSISTENCY.md`](METHODS_CONSISTENCY.md).
 
 ## Installation
 
@@ -62,7 +75,7 @@ conda activate beacon
 pip install -r requirements.txt
 ```
 
-Training and the toy demo need PyTorch, PyTorch Geometric, and the scientific Python stack.
+Training and the toy smoke test need PyTorch, PyTorch Geometric, and the scientific Python stack.
 
 Feature extraction and dense or TMA inference also need [TRIDENT](https://github.com/mahmoodlab/TRIDENT) and a licensed UNI_v1 checkpoint.
 
@@ -70,14 +83,14 @@ The GUI has a separate dependency list: `pip install -r requirements-gui.txt`.
 
 ## Quick start
 
-The toy run uses synthetic features. It does not load UNI and it is not the manuscript training budget (`input_dim` 64, 50 epochs).
+The toy run uses synthetic 64-d features and 50 epochs. It does not load UNI.
 
 ```bash
 python scripts/make_toy_demo.py
 python scripts/03_train_gat.py --config configs/toy_demo.yaml
 ```
 
-## Manuscript training
+## Training and dense inference
 
 Edit the placeholder paths in `configs/example_Tumor_EGFR.yaml` and `configs/example_Mac_EREG.yaml`, then:
 
@@ -95,9 +108,9 @@ python scripts/05_infer_tma.py --config configs/example_Mac_EREG.yaml
 
 Each `{sample}_UNI_features.csv` has `sample_id`, `spot_id`, `x`, `y`, `label` (original-scale abundance), and `feature_vector` (JSON list of UNI values).
 
-### Hyperparameters
+### Default hyperparameters
 
-These values are the manuscript settings. Both niches use the same budget. The example YAMLs set `epochs: 300`, `seed: 1`, and `k_neighbors: 6`.
+Both niches use the same budget. Example YAMLs set `epochs: 300`, `seed: 1`, and `k_neighbors: 6`.
 
 | Item | Setting |
 |---|---|
@@ -109,15 +122,15 @@ These values are the manuscript settings. Both niches use the same budget. The e
 | Target | log1p during training, expm1 at evaluation |
 | Loss / optimizer | MSE, Adam, learning rate 1e-4, weight decay 1e-5 |
 | Seed / epochs | 1 / 300 |
-| Early stopping | none on the test slides |
+| Early stopping | none on the held-out test slides |
 | Dense mask | drop windows with less than 10% tissue |
-| Split | train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; independent test ST4, BC_A1 |
+| Split | train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; held-out test ST4, BC_A1 |
 
 The GAT definition is `beacon.models.SpatialGATAbundanceHead`.
 
 ## LOOCV, LODO, and ShuffledCoord
 
-Instructions and commands are in [`evaluation/README.md`](evaluation/README.md).
+See [`evaluation/README.md`](evaluation/README.md).
 
 ```bash
 python -m evaluation.loocv --niche both
@@ -125,15 +138,13 @@ python -m evaluation.lodo --niche both
 python -m evaluation.shuffled_coord --niche both
 ```
 
-ShuffledCoord changes only the coordinates used to build each slide graph: (x, y) are permuted inside the slide before k-NN. Features, labels, architecture, and the 6/2 split stay the same. Both niches run for 300 epochs.
+ShuffledCoord keeps the fixed 6/2 split and training budget. The only change is a within-slide permutation of (x, y) before k-NN.
 
 ## Matched Visium baselines
 
 Path2Space, HisToGene, Hist2ST, and UNI-MLP are retrained on the same slides and the same cell2location Tumor_EGFR / Mac_EREG labels. See [`benchmark/README.md`](benchmark/README.md). Summary metric tables are under each method’s `results/` folder.
 
 ## GUI
-
-From the repository root:
 
 ```bash
 pip install -r requirements-gui.txt
@@ -142,9 +153,9 @@ PYTHONPATH=gui python -m src
 
 The server listens on port 8088. See [`gui/README.md`](gui/README.md). The interface labels the niches Tumor_EGFR and Mac_EREG.
 
-## Code availability
+## Citation
 
-Version **1.0.0** (`VERSION`, `setup.py`) is the version to cite for this manuscript.
+Cite this repository at tag **v1.0.0**.
 
 For data access, see [`data/README.md`](data/README.md).
 

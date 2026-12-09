@@ -48,7 +48,7 @@ def run_niche(niche: str, feature_dir: Path, out_dir: Path, epochs: int) -> None
     for fold_idx, held_out in enumerate(PAPER_SAMPLES, start=1):
         train_names = [name for name in PAPER_SAMPLES if name != held_out]
         train_graphs = {name: graphs[name] for name in train_names}
-        print(f"\n--- fold {fold_idx}/8 | validation={held_out} | train={train_names} ---")
+        print(f"\n--- fold {fold_idx}/8 | held_out_test={held_out} | train={train_names} ---")
         model = train_head(train_graphs, device, epochs=epochs)
         weight_path = niche_dir / "weights" / f"gat_abundance_head_loocv_{held_out}.pth"
         save_state(model, weight_path)
@@ -87,7 +87,7 @@ def main() -> None:
     parser.add_argument("--output-dir", default="outputs/evaluation/loocv")
     args = parser.parse_args()
     if args.epochs != EPOCHS:
-        print(f"Using epochs={args.epochs}. The manuscript setting is {EPOCHS}.")
+        print(f"Using epochs={args.epochs} (default {EPOCHS}).")
     niches = parse_niches(args.niche)
     if args.feature_dir and len(niches) != 1:
         raise SystemExit("--feature-dir applies to one niche. Pass --niche Tumor_EGFR or Mac_EREG.")

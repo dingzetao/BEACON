@@ -1,6 +1,6 @@
 """Shared settings for LOOCV, LODO, and ShuffledCoord.
 
-Both niches use the manuscript training setup:
+Both niches use the following training setup:
 
 - architecture: beacon.models.SpatialGATAbundanceHead
 - spatial graph: k = 6, no self-loops
@@ -41,7 +41,7 @@ INPUT_DIM = 1024
 
 NICHES = ("Tumor_EGFR", "Mac_EREG")
 
-# Fixed manuscript order. ST1–ST4 are in-house. BC_A1–D1 are the public cohort.
+# Slide order. ST1–ST4 are in-house. BC_A1–D1 are the public cohort.
 PAPER_SAMPLES = ["ST1", "ST2", "ST3", "ST4", "BC_A1", "BC_B1", "BC_C1", "BC_D1"]
 INHOUSE_SAMPLES = ["ST1", "ST2", "ST3", "ST4"]
 PUBLIC_SAMPLES = ["BC_A1", "BC_B1", "BC_C1", "BC_D1"]
@@ -87,7 +87,7 @@ def per_slide_coord_rng(seed: int, rng_key: str) -> np.random.RandomState:
 
     The key is ``md5(f"{seed}:{study_id}:shuffled_coord")``. ``study_id`` is the
     export stem in ``LAB_ALIAS`` (for example ST1 -> BCB1_0128), so the
-    permutation matches the manuscript run when spot row order is unchanged.
+    permutation is reproducible when the CSV row order is unchanged.
     """
     digest = hashlib.md5(f"{seed}:{rng_key}:shuffled_coord".encode()).hexdigest()
     return np.random.RandomState(int(digest[:8], 16))

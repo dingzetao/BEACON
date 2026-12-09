@@ -16,10 +16,9 @@ venv/
 # Jupyter
 .ipynb_checkpoints/
 
-# Editors and agent metadata
+# Editors
 .idea/
 .vscode/
-.cursor/
 *.swp
 .DS_Store
 

@@ -1,4 +1,4 @@
-"""BEACON-ShuffledCoord ablation on the manuscript 6/2 split.
+"""BEACON-ShuffledCoord ablation on the fixed 6/2 split.
 
 Identical to the main GAT training setup (both niches: seed 1, 300 epochs,
 k = 6, Adam lr = 1e-4, weight decay = 1e-5, log1p / expm1, MSE).
@@ -119,7 +119,7 @@ def main() -> None:
     parser.add_argument("--output-dir", default="outputs/evaluation/shuffled_coord")
     args = parser.parse_args()
     if args.epochs != EPOCHS:
-        print(f"Using epochs={args.epochs}. The manuscript setting is {EPOCHS}.")
+        print(f"Using epochs={args.epochs} (default {EPOCHS}).")
     niches = parse_niches(args.niche)
     if args.feature_dir and len(niches) != 1:
         raise SystemExit("--feature-dir applies to one niche. Pass --niche Tumor_EGFR or Mac_EREG.")
