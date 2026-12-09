@@ -35,7 +35,7 @@ def main():
 
     feature_dir = resolve_path(train_cfg["feature_dir"], ROOT)
     train_names = list(train_cfg["train_samples"])
-    val_names = list(train_cfg.get("val_samples", []))
+    test_names = list(train_cfg.get("test_samples", []))
     k = int(train_cfg.get("k_neighbors", 6))
     input_dim = int(train_cfg.get("input_dim", 1024))
 
@@ -44,8 +44,8 @@ def main():
     print(f"features: {feature_dir}")
 
     train_graphs = load_sample_graphs(feature_dir, train_names, k_neighbors=k)
-    val_graphs = (
-        load_sample_graphs(feature_dir, val_names, k_neighbors=k) if val_names else {}
+    test_graphs = (
+        load_sample_graphs(feature_dir, test_names, k_neighbors=k) if test_names else {}
     )
 
     model = train_gat(
@@ -65,9 +65,9 @@ def main():
     fig_dir = ensure_dir(out_dir / "evaluation_figures")
     metrics_csv = out_dir / "metrics.csv"
     rows = []
-    all_graphs = {**train_graphs, **val_graphs}
+    all_graphs = {**train_graphs, **test_graphs}
     for name, graph in all_graphs.items():
-        split = "train" if name in train_graphs else "val"
+        split = "train" if name in train_graphs else "test"
         labels, preds = predict_abundance(model, graph, device)
         mets = compute_metrics(labels, preds)
         rows.append({"split": split, "sample": name, **mets})

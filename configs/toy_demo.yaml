@@ -5,7 +5,7 @@
 train:
   feature_dir: data/toy/features
   train_samples: [toy_train_A, toy_train_B, toy_train_C]
-  val_samples: [toy_val_A, toy_val_B]
+  test_samples: [toy_test_A, toy_test_B]
   input_dim: 64
   k_neighbors: 6
   epochs: 50

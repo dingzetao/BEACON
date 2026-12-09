@@ -41,7 +41,6 @@ def run_smoke(use_mock: bool = True) -> int:
     from src.inference.dense_pipeline import DenseInferencePipeline
     from src.models.checkpoint_hub import CheckpointHub
     from src.reporting.exporters import ScientificExporter
-    from src.reporting.risk_engine import ClinicalRiskEngine
     from src.visualization.dense_heatmap import DenseHeatmapVisualizer
     from src.preprocessing.slide_engine import SlideEngine
 
@@ -81,12 +80,10 @@ def run_smoke(use_mock: bool = True) -> int:
         mask, _ = TissueMaskEngine().build_mask(bgr, gray_threshold=cfg.gray_threshold)
         cache = MockFeatureCache()
         viz = DenseHeatmapVisualizer(palette=cfg.palette, alpha=cfg.overlay_alpha)
-        risk = ClinicalRiskEngine()
         exp = ScientificExporter()
         out_dir = root / "outputs" / "smoke"
         out_dir.mkdir(parents=True, exist_ok=True)
         rows = []
-        abundance_map = {}
         for target in cfg.resolved_targets():
             heat, n = cache.synthesize_heatmap(
                 height=rgb.shape[0],
@@ -100,7 +97,6 @@ def run_smoke(use_mock: bool = True) -> int:
             paths = viz.save_all(heat, rgb, stem, title=f"smoke {target}")
             exp.export_patch_table(heat, stem.with_suffix(".csv"), target=target)
             mean_ab = float(np.nanmean(heat))
-            abundance_map[target] = mean_ab
             rows.append(
                 {
                     "image_id": "synthetic_he",
@@ -116,16 +112,6 @@ def run_smoke(use_mock: bool = True) -> int:
                 n,
                 paths["png"],
             )
-        # Use example abundances near the cohort scale to check the BOR API.
-        bor = risk.predict_bor(tumor_abundance=0.85, mac_abundance=0.31)
-        logger.info(
-            "BOR demo: %s | CR=%.1f PR=%.1f SD=%.1f PD=%.1f",
-            bor.predicted_bor,
-            100 * bor.probabilities["CR"],
-            100 * bor.probabilities["PR"],
-            100 * bor.probabilities["SD"],
-            100 * bor.probabilities["PD"],
-        )
         exp.export_summary(rows, out_dir / "summary.csv")
         logger.info("Smoke test (Mock) succeeded")
         return 0

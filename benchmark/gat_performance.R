@@ -6,7 +6,7 @@
 #   x = 4 methods × {Train, Test}   (8 columns)
 #   y = Tumor Pearson | Mac Pearson (2 rows)
 #
-# CSV split "val" = held-out ST4 + BC_A1 (no tuning) → labeled Test on the figure.
+# CSV split "test" = independent test slides ST4 + BC_A1 (no tuning), labeled Test on the figure.
 #
 # Usage:
 #   cd .../pathospatial_model/benchmark

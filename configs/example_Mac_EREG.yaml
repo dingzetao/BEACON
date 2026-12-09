@@ -31,7 +31,7 @@ relabel:
 train:
   feature_dir: data/features/Mac_EREG
   train_samples: [ST1, ST2, ST3, BC_B1, BC_C1, BC_D1]
-  val_samples: [ST4, BC_A1]
+  test_samples: [ST4, BC_A1]
   input_dim: 1024
   k_neighbors: 6
   epochs: 300

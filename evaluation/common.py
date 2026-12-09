@@ -46,7 +46,7 @@ PAPER_SAMPLES = ["ST1", "ST2", "ST3", "ST4", "BC_A1", "BC_B1", "BC_C1", "BC_D1"]
 INHOUSE_SAMPLES = ["ST1", "ST2", "ST3", "ST4"]
 PUBLIC_SAMPLES = ["BC_A1", "BC_B1", "BC_C1", "BC_D1"]
 TRAIN_SAMPLES = ["ST1", "ST2", "ST3", "BC_B1", "BC_C1", "BC_D1"]
-VAL_SAMPLES = ["ST4", "BC_A1"]
+TEST_SAMPLES = ["ST4", "BC_A1"]
 
 # Feature files may use either the paper alias or the study-ID stem.
 LAB_ALIAS = {

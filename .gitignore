@@ -78,3 +78,7 @@ gui/WSI_data/
 gui/model/*.bin
 gui/model/*.pth
 gui/model/*.pt
+
+# Private cohort tables
+gui/database/
+**/cohort_bor*

@@ -26,7 +26,7 @@ from evaluation.common import (
     LR,
     SEED,
     TRAIN_SAMPLES,
-    VAL_SAMPLES,
+    TEST_SAMPLES,
     WEIGHT_DECAY,
     device_or_cpu,
     evaluate_graph,
@@ -52,13 +52,13 @@ def run_niche(niche: str, feature_dir: Path, out_dir: Path, epochs: int) -> pd.D
         f"lr={LR} weight_decay={WEIGHT_DECAY}"
     )
     print(f"train={TRAIN_SAMPLES}")
-    print(f"validation={VAL_SAMPLES}")
+    print(f"test={TEST_SAMPLES}")
     print("Only change vs the main model: permute (x, y) within each slide before k-NN.")
     print("Plots use the true coordinates.")
     print(f"features={feature_dir}")
     print("=" * 80)
 
-    names = TRAIN_SAMPLES + VAL_SAMPLES
+    names = TRAIN_SAMPLES + TEST_SAMPLES
     graphs = load_graphs(feature_dir, names, shuffle_coords=True, seed=SEED)
     train_graphs = {name: graphs[name] for name in TRAIN_SAMPLES}
     model = train_head(train_graphs, device, epochs=epochs)
@@ -67,14 +67,14 @@ def run_niche(niche: str, feature_dir: Path, out_dir: Path, epochs: int) -> pd.D
     print(f"  saved {weight_path}")
 
     rows = []
-    for name in VAL_SAMPLES:
+    for name in TEST_SAMPLES:
         labels, preds, metrics = evaluate_graph(model, graphs[name], device)
         rows.append(
             {
                 "design": "ShuffledCoord",
                 "niche": niche,
                 "sample": name,
-                "split": "validation",
+                "split": "test",
                 **metrics,
             }
         )
@@ -103,7 +103,7 @@ def run_niche(niche: str, feature_dir: Path, out_dir: Path, epochs: int) -> pd.D
     frame = write_metrics(rows, niche_dir / "shuffled_coord_metrics.csv")
     if len(frame):
         print(
-            f"  validation mean Pearson={frame['Pearson'].mean():.4f} "
+            f"  test mean Pearson={frame['Pearson'].mean():.4f} "
             f"Spearman={frame['Spearman'].mean():.4f} MAE={frame['MAE'].mean():.4f}"
         )
     print(f"metrics -> {niche_dir / 'shuffled_coord_metrics.csv'}")

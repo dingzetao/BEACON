@@ -1,7 +1,7 @@
 # Matched Visium abundance benchmark.
 # Same eight slides and cell2location niche labels as BEACON.
 # Train: ST1, ST2, ST3, BC_B1, BC_C1, BC_D1
-# Val:   ST4, BC_A1
+# Independent test: ST4, BC_A1
 # project_root is the repository root. Paths below are relative to it.
 # internal_name is the feature-CSV stem. It defaults to the paper alias.
 # If your CSVs use study IDs, set internal_name to that stem (see data/README.md):
@@ -14,7 +14,7 @@ output_dir: benchmark/beacon_vs_hist2st/results
 prepared_dir: benchmark/beacon_vs_hist2st/prepared
 
 train_samples: [ST1, ST2, ST3, BC_B1, BC_C1, BC_D1]
-val_samples: [ST4, BC_A1]
+test_samples: [ST4, BC_A1]
 
 hist2st:
   fig_size: 112

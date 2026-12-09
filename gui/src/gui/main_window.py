@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import time
-from pathlib import Path
 from typing import Optional
 
 from src.core.config import SystemConfig
@@ -52,7 +51,6 @@ class MainWindow:
         self._meta_text: str = "Slide metadata has not been analyzed yet"
         self._status = StatusBarModel(gpu_text=probe.primary_summary())
         self._last_result_n = 0
-        self._last_clinical_n = 0
         self._last_view_sig = ""
         self._pending_right_image: Optional[str] = None
 
@@ -281,12 +279,7 @@ class MainWindow:
                 ui.button("Refresh right pane", on_click=_refresh_dense).props("dense flat")
 
                 ui.separator()
-                ui.label("5. Clinical risk assessment and report export").classes("text-h6")
-                clinical_md = ui.markdown(
-                    "Waiting for inference: CR / PR / SD / PD probabilities will be estimated "
-                    "from the in-house cohort, and a bar chart will be shown."
-                ).classes("text-sm")
-                bor_chart_img = ui.image("").classes("w-full max-w-xl")
+                ui.label("5. Results and logs").classes("text-h6")
                 result_box = ui.column().classes("w-full")
                 log_area = ui.textarea(value="(no logs yet)").classes("w-full").props("readonly rows=10")
 
@@ -337,24 +330,6 @@ class MainWindow:
                                 )
                             if snap.run_dir:
                                 ui.label(f"Output directory: {snap.run_dir}").classes("text-xs")
-
-                    if snap.clinical_reports and len(snap.clinical_reports) != self._last_clinical_n:
-                        self._last_clinical_n = len(snap.clinical_reports)
-                        last_c = snap.clinical_reports[-1]
-                        md = str(last_c.get("panel_markdown") or "")
-                        pdf = last_c.get("report_pdf")
-                        chart = last_c.get("bor_chart_png")
-                        if pdf:
-                            md += f"\n\nReport PDF: `{pdf}`"
-                        clinical_md.content = md
-                        if chart and Path(str(chart)).is_file():
-                            # Copy into live_view so a query string does not break loading.
-                            staged = self.dual._stage_local(
-                                Path(str(chart)),
-                                self.dual._live_dir / "display_bor.png",
-                            )
-                            bor_chart_img.set_source("")
-                            bor_chart_img.set_source(staged)
 
                 ui.timer(0.8, _tick)
 
@@ -426,7 +401,6 @@ class MainWindow:
             for w in warns:
                 self.logger.warning("%s", w)
             self._last_result_n = 0
-            self._last_clinical_n = 0
             self._last_view_sig = ""
             self.worker.start()
             ui.notify("Inference started in the background", type="positive")

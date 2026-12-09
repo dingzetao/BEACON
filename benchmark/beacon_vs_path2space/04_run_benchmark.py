@@ -12,7 +12,7 @@ Writes:
   results/metrics_summary.csv
   results/scatter_plots/{paper}_{cell_type}_{method}.png|.pdf
 
-Primary table = val_samples (ST4, BC_A1). Train-split rows are also reported.
+Primary table = test slides (ST4, BC_A1). Train-split rows are also reported.
 """
 
 from __future__ import annotations
@@ -55,8 +55,8 @@ def load_ground_truth(
 def get_split(cfg: dict, paper_name: str) -> str:
     if paper_name in cfg["train_samples"]:
         return "train"
-    if paper_name in cfg["val_samples"]:
-        return "val"
+    if paper_name in cfg["test_samples"]:
+        return "test"
     return "other"
 
 
@@ -204,11 +204,10 @@ def main():
             f"Pearson_mean={row['Pearson_mean']:.4f}  n={int(row['n_samples'])}"
         )
 
-    # Highlight primary val comparison
-    val = summary_df[summary_df["split"] == "val"]
-    if not val.empty:
-        print("\n=== Primary (val only) ===")
-        for _, row in val.sort_values(["cell_type", "method"]).iterrows():
+    test = summary_df[summary_df["split"] == "test"]
+    if not test.empty:
+        print("\n=== Primary (test slides) ===")
+        for _, row in test.sort_values(["cell_type", "method"]).iterrows():
             print(
                 f"  {row['cell_type']:12s} {row['method']:12s} "
                 f"Pearson={row['Pearson_mean']:.4f}  Spearman={row['Spearman_mean']:.4f}"

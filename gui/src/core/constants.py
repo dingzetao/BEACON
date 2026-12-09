@@ -65,14 +65,6 @@ STAGE_LABELS: Final[Dict[InferenceStage, str]] = {
 }
 
 
-class RiskLevel(str, Enum):
-    """Immune-resistance risk strata."""
-
-    HIGH = "High Risk (Predicted ICB Non-responder)"
-    LOW = "Low Risk (Predicted ICB Responder)"
-    UNKNOWN = "Unknown"
-
-
 class DeviceMode(str, Enum):
     """Compute device selection."""
 

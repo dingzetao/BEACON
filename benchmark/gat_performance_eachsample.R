@@ -2,11 +2,11 @@
 # Per-sample Pearson bubble plots (same style as original gat_performance.R)
 #
 # For each of 4 methods (BEACON, Path2Space, HisToGene, Hist2ST):
-#   x = 8 slides  Train_* (6) + Val_* (2)
+#   x = 8 slides  Train_* (6) + Test_* (2)
 #   y = Tumor Pearson | Mac Pearson
 #   one PDF per method  (no interactive Rplot / print)
 #
-# CSV split "val" kept as Val_ on the x-axis (same naming as the original figure).
+# Independent test slides ST4 and BC_A1 are labeled Test_ on the x-axis.
 #
 # Usage:
 #   cd .../pathospatial_model/benchmark
@@ -47,7 +47,7 @@ sample_display <- c(
 sample_order <- c(
   "Train_ST1", "Train_ST2", "Train_ST3",
   "Train_BC_B1", "Train_BC_C1", "Train_BC_D1",
-  "Val_ST4", "Val_BC_A1"
+  "Test_ST4", "Test_BC_A1"
 )
 
 method_specs <- list(
@@ -73,7 +73,7 @@ all_rows <- bind_rows(
 make_bubble_plot <- function(df_method) {
   df_long <- df_method %>%
     mutate(
-      Group_Clean = ifelse(split == "train", "Train", "Val"),
+      Group_Clean = ifelse(split == "train", "Train", "Test"),
       Sample = paste0(Group_Clean, "_", sample_display[sample]),
       Metric = case_when(
         cell_type == "Tumor_EGFR" ~ "Tumor Pearson",

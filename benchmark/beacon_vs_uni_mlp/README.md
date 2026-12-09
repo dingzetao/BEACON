@@ -5,7 +5,7 @@ Same Visium split, same UNI feature CSVs, and same cell2location Tumor_EGFR / Ma
 | Item | BEACON | UNI-MLP |
 |---|---|---|
 | Features | UNI 1024-d | same CSVs |
-| Split | 6 train / 2 validation | same |
+| Split | 6 train / 2 independent test | same |
 | Loss | MSE on log1p | same |
 | Optimizer | Adam, lr 1e-4, weight decay 1e-5 | same |
 | Epochs | 300 | 300 |
@@ -29,4 +29,4 @@ Feature CSVs are `{internal_name}_UNI_features.csv` under `data/features/Tumor_E
 
 `results/metrics_summary.csv` and `results/metrics_per_sample.csv`.
 
-Primary comparison: validation rows (`ST4`, `BC_A1`), methods `BEACON` and `UNI-MLP`.
+Primary comparison: independent test slides (`ST4`, `BC_A1`), methods `BEACON` and `UNI-MLP`.

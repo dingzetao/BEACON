@@ -79,8 +79,8 @@ def main():
         "toy_train_A": 1,
         "toy_train_B": 2,
         "toy_train_C": 3,
-        "toy_val_A": 4,
-        "toy_val_B": 5,
+        "toy_test_A": 4,
+        "toy_test_B": 5,
     }
     for name, seed in samples.items():
         df = make_sample(name, n_spots=args.n_spots, feat_dim=args.feat_dim, seed=seed)

@@ -2,7 +2,7 @@
 """
 05 — Benchmark BEACON vs HisToGene against cell2location ground truth.
 
-Primary table = val_samples (ST4, BC_A1).
+Primary table = test slides (ST4, BC_A1).
 """
 
 from __future__ import annotations
@@ -48,8 +48,8 @@ def load_ground_truth(
 def get_split(cfg: dict, paper_name: str) -> str:
     if paper_name in cfg["train_samples"]:
         return "train"
-    if paper_name in cfg["val_samples"]:
-        return "val"
+    if paper_name in cfg["test_samples"]:
+        return "test"
     return "other"
 
 
@@ -183,9 +183,9 @@ def main():
 
     print(f"\nPer-sample metrics: {per_sample_path}")
     print(f"Summary metrics:    {summary_path}")
-    print("\n=== Primary (val only) ===")
-    val = summary_df[summary_df["split"] == "val"]
-    for _, row in val.sort_values(["cell_type", "method"]).iterrows():
+    print("\n=== Primary (test slides) ===")
+    test = summary_df[summary_df["split"] == "test"]
+    for _, row in test.sort_values(["cell_type", "method"]).iterrows():
         print(
             f"  {row['cell_type']:12s} {row['method']:12s} "
             f"Pearson={row['Pearson_mean']:.4f}  Spearman={row['Spearman_mean']:.4f}"

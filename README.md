@@ -34,7 +34,7 @@ k = 6 spatial graph  →  GAT abundance head  →  expm1 abundance
 Fixed split in the example configs:
 
 - **Train:** ST1, ST2, ST3, BC_B1, BC_C1, BC_D1
-- **Validation:** ST4, BC_A1
+- **Independent test:** ST4, BC_A1
 
 ## Repository layout
 
@@ -109,9 +109,9 @@ These values are the manuscript settings. Both niches use the same budget. The e
 | Target | log1p during training, expm1 at evaluation |
 | Loss / optimizer | MSE, Adam, learning rate 1e-4, weight decay 1e-5 |
 | Seed / epochs | 1 / 300 |
-| Early stopping | none on the validation or test slides |
+| Early stopping | none on the test slides |
 | Dense mask | drop windows with less than 10% tissue |
-| Split | train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; validation ST4, BC_A1 |
+| Split | train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; independent test ST4, BC_A1 |
 
 The GAT definition is `beacon.models.SpatialGATAbundanceHead`.
 

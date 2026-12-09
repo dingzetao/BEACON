@@ -49,11 +49,11 @@ Example configs and the evaluation runners use the paper sample names. If a feat
 | ST1 | BCB1_0128 | Train |
 | ST2 | 11.30T1 | Train |
 | ST3 | 121T2 | Train |
-| ST4 | 113BC | Validation |
+| ST4 | 113BC | Test |
 | BC_B1 | GEO_B1 | Train |
 | BC_C1 | GEO_C1 | Train |
 | BC_D1 | GEO_D1 | Train |
-| BC_A1 | GEO_A1 | Validation |
+| BC_A1 | GEO_A1 | Test |
 
 In-house sections are ST1–ST4. Public sections (GSE171351) are BC_A1–BC_D1.
 

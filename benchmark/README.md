@@ -14,7 +14,7 @@ The shared rules are in [`MATCHED_BENCHMARK.md`](MATCHED_BENCHMARK.md).
 ## Cohort
 
 - **Train:** ST1, ST2, ST3, BC_B1, BC_C1, BC_D1
-- **Validation (primary table):** ST4, BC_A1
+- **Independent test (primary table):** ST4, BC_A1
 
 ## Before running
 

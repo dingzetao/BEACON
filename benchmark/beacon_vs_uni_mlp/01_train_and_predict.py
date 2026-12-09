@@ -168,7 +168,7 @@ def main():
             out = predict_sample(model, sample, device)
             out_csv = pred_dir / f"{paper}_{cell_type}.csv"
             out.to_csv(out_csv, index=False)
-            split = "train" if paper in train_names else "val"
+            split = "train" if paper in train_names else "test"
             print(f"  predict [{split}] {paper}: {len(out)} -> {out_csv}")
 
 

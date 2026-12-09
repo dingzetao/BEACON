@@ -171,7 +171,7 @@ def train_mlp(
 ) -> AbundanceMLP:
     """
     Path2Space-like: early-stop on train-internal holdout Pearson, then retrain
-    on all train spots for the selected best_epoch (never uses paper val slides).
+    on all train spots for the selected best_epoch (never uses the independent test slides).
     """
     y_log = np.log1p(np.clip(y, 0, None)).astype(np.float32)
     n = len(X)
@@ -331,7 +331,7 @@ def main():
             out = predict_df(model, df, device)
             out_csv = pred_dir / f"{name}_{cell_type}.csv"
             out.to_csv(out_csv, index=False)
-            split = "train" if name in train_names else "val"
+            split = "train" if name in train_names else "test"
             print(f"  predict [{split}] {name}: {len(out)} -> {out_csv}")
 
 

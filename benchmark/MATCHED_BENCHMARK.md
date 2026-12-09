@@ -8,10 +8,10 @@ Every method is trained and scored on the same task: predict cell2location Tumor
 |---|---|
 | Slides | ST1, ST2, ST3, ST4, BC_A1, BC_B1, BC_C1, BC_D1 |
 | Train | ST1, ST2, ST3, BC_B1, BC_C1, BC_D1 |
-| Validation | ST4, BC_A1 (not used to choose epochs or to stop training) |
+| Independent test | ST4, BC_A1 (not used to choose epochs or to stop training) |
 | Labels | cell2location abundance for that niche |
 | Reported metrics | Pearson, Spearman, R2, MSE, MAE, continuous Jaccard, binarized Jaccard |
-| Primary numbers | validation slides only |
+| Primary numbers | independent test slides only |
 
 BEACON and UNI-MLP read the same frozen UNI feature CSVs. UNI-MLP removes the graph and keeps the 300-epoch Adam setup (lr 1e-4, weight decay 1e-5, seed 1, MSE on log1p).
 

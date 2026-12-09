@@ -41,7 +41,7 @@ Leave-one-dataset-out. In-house slides are ST1–ST4. Public slides are BC_A1–
 python -m evaluation.lodo --niche both
 ```
 
-Coordinate shuffle on the fixed 6/2 split (train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; validation ST4, BC_A1).
+Coordinate shuffle on the fixed 6/2 split (train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; independent test ST4, BC_A1).
 
 The only change from the main model is a within-slide permutation of (x, y) before k-NN. Features and labels stay aligned to the original spots. Plots use the true coordinates. The permutation key is seed 1 plus the study-ID stem, so the edge set matches the manuscript when the CSV row order is unchanged.
 

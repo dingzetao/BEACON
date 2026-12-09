@@ -30,7 +30,7 @@ This note maps manuscript Methods blocks 5.2 and 3.2.5.1–3 onto files in this 
 | MSE, Adam, lr 1e-4, weight decay 1e-5 | `beacon/train.py` |
 | Seed 1 | `seed: 1` in both example YAMLs; `evaluation/common.py` `SEED = 1` |
 | 300 epochs, no test early stopping | `epochs: 300` in both example YAMLs; `train_gat` runs the full loop. Evaluation defaults are `EPOCHS = 300` for Tumor_EGFR and Mac_EREG |
-| Train 6 / validation 2 | train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; validation ST4, BC_A1 |
+| Train 6 / independent test 2 | train ST1, ST2, ST3, BC_B1, BC_C1, BC_D1; test ST4, BC_A1 |
 | Dense stride 128 | `infer_visium.stride: 128` |
 | Discard windows with < 10% tissue | `mask_min_fraction: 0.10` in `beacon/infer.py` |
 | k = 6 on window centroids | `beacon/infer.py` builds the graph on window-center coordinates |
@@ -47,4 +47,4 @@ This note maps manuscript Methods blocks 5.2 and 3.2.5.1–3 onto files in this 
 
 LOOCV, LODO, and ShuffledCoord score spots. Whole-slide dense maps for a trained head are `scripts/04_infer_visium_dense.py`.
 
-The toy config (`configs/toy_demo.yaml`) is a smoke test (64-d synthetic features, 50 epochs), not a manuscript run. The GUI niche label is Mac_EREG (`gui/src/core/constants.py`).
+The toy config (`configs/toy_demo.yaml`) is a smoke test (64-d synthetic features, 50 epochs), not a manuscript run.
