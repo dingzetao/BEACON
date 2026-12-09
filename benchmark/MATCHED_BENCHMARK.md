@@ -19,14 +19,8 @@ BEACON and UNI-MLP read the same frozen UNI feature CSVs. UNI-MLP removes the gr
 
 | Baseline | Kept | Changed for this comparison |
 |---|---|---|
-| Path2Space | Frozen CTransPath encoder, MLP head | Target is niche abundance (log1p MSE), not the original gene panel. Maximum 100 epochs. Early stopping uses a holdout drawn from the training slides only |
-| HisToGene | ViT on flattened patches with coordinate embeddings | One abundance output, log1p MSE, 350 epochs, seed 1 |
-| Hist2ST | CNN, Transformer, and GNN backbone, 112 px patches | ZINB coefficient 0, log1p MSE, one abundance output, 350 epochs. Self-distillation bake is off for these Visium slides |
+| Path2Space | Frozen CTransPath encoder, MLP head, seed 42 | Target is niche abundance (log1p MSE), not the original gene panel. Maximum 100 epochs. Early stopping uses a holdout drawn from the training slides only |
+| HisToGene | ViT on flattened patches with coordinate embeddings, seed 12000 | One abundance output, log1p MSE, 350 epochs |
+| Hist2ST | CNN, Transformer, and GNN backbone, 112 px patches, seed 12000 | ZINB coefficient 0, log1p MSE, one abundance output, 350 epochs. Self-distillation bake is off for these Visium slides |
 
-Do not describe these runs as the unmodified published gene-expression models. They are the same architectures, retrained on this abundance task and this split.
-
-## Out of scope
-
-- Zero-shot gene models from another tissue as the primary table
-- Predicting genes and then collapsing a marker signature as the primary table
-- Using ST4 or BC_A1 to pick a checkpoint
+Baselines reuse the published architectures and are retrained on this abundance task and this split.

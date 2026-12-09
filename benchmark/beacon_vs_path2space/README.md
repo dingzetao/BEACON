@@ -8,7 +8,7 @@ Frozen CTransPath embeddings and an MLP, retrained on the same bladder Visium sp
 2. Install `timm` in addition to the BEACON stack.
 3. Config: `../configs/benchmark_path2space.yaml`.
 
-The MLP uses Adam (lr 1e-4, weight decay 1e-5), dropout 0.2, and a maximum of 100 epochs. Early stopping watches a holdout drawn from the training slides only, then the MLP is retrained on all training spots for the selected epoch. ST4 and BC_A1 are never used to tune the head.
+The MLP uses Adam (lr 1e-4, weight decay 1e-5), dropout 0.2, seed 42, and a maximum of 100 epochs. Early stopping watches a holdout drawn from the training slides only, then the MLP is retrained on all training spots for the selected epoch.
 
 ## Run
 

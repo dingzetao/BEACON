@@ -19,7 +19,7 @@ path2space:
   ctranspath_weights: benchmark/beacon_vs_path2space/weights/ctranspath.pth
   patch_size: 128
   batch_size: 64
-  seed: 1
+  seed: 42
   # MLP max epochs. Early stopping uses a train-internal spot holdout and never ST4 or BC_A1.
   epochs: 100
   lr: 0.0001

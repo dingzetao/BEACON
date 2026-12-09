@@ -33,7 +33,7 @@ k = 6 spatial graph  →  GAT abundance head  →  expm1 abundance
 
 ## Evaluation designs
 
-Three complementary protocols share the same architecture and training budget.
+Three complementary designs share the same architecture and training budget.
 
 **1. Fixed 6/2 split (primary head-to-head comparison)**
 

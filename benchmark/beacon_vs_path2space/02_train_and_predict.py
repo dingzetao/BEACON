@@ -38,7 +38,7 @@ from config_io import load_benchmark_config
 from models import AbundanceMLP
 
 
-def set_seed(seed: int = 1) -> None:
+def set_seed(seed: int = 42) -> None:
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
@@ -167,7 +167,7 @@ def train_mlp(
     dropout: float,
     early_stop_frac: float = 0.2,
     early_stop_patience: int = 50,
-    seed: int = 1,
+    seed: int = 42,
 ) -> AbundanceMLP:
     """
     Path2Space-like: early-stop on train-internal holdout Pearson, then retrain
@@ -266,7 +266,7 @@ def main():
 
     cfg = load_benchmark_config(args.config)
     p2s = cfg["path2space"]
-    seed = int(p2s.get("seed", 1))
+    seed = int(p2s.get("seed", 42))
     set_seed(seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"device={device}")

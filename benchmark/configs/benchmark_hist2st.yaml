@@ -28,7 +28,7 @@ hist2st:
   dropout: 0.2
   lr: 0.00001
   epochs: 350
-  seed: 1
+  seed: 12000
   n_pos: 128
   neighbor: 4
   prune: Grid

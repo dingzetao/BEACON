@@ -78,6 +78,6 @@ gui/model/*.bin
 gui/model/*.pth
 gui/model/*.pt
 
-# Private cohort tables
+# Local GUI database exports
 gui/database/
 **/cohort_bor*

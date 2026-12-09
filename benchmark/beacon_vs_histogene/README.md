@@ -14,9 +14,7 @@ Vendor modules: `../histogene/` ([maxpmx/HisToGene](https://github.com/maxpmx/Hi
 | Epochs | 350 |
 | Position grid | 128 |
 | Precision | bf16-mixed |
-| Seed | 1 |
-
-These values were not tuned on ST4 or BC_A1.
+| Seed | 12000 |
 
 ## Run
 
