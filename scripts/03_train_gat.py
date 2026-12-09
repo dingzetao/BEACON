@@ -80,7 +80,18 @@ def main():
     with open(metrics_csv, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(
             f,
-            fieldnames=["split", "sample", "Pearson", "Spearman", "R2", "MSE", "MAE", "Cont_Jac", "Bin_Jac"],
+            fieldnames=[
+                "split",
+                "sample",
+                "Pearson",
+                "Spearman",
+                "R2",
+                "MSE",
+                "MAE",
+                "OLS_Slope",
+                "Cont_Jac",
+                "Bin_Jac",
+            ],
         )
         writer.writeheader()
         writer.writerows(rows)

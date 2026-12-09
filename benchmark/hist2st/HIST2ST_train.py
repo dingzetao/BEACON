@@ -13,7 +13,7 @@ from pytorch_lightning.loggers import TensorBoardLogger
 parser = argparse.ArgumentParser()
 parser.add_argument('--gpu', type=int, default=2, help='the id of gpu.')
 parser.add_argument('--fold', type=int, default=5, help='dataset fold.')
-parser.add_argument('--seed', type=int, default=12000, help='random seed.')
+parser.add_argument('--seed', type=int, default=1, help='random seed.')
 parser.add_argument('--epochs', type=int, default=350, help='number of epochs.')
 parser.add_argument('--name', type=str, default='hist2ST', help='prefix name.')
 parser.add_argument('--data', type=str, default='her2st', help='dataset name:{"her2st","cscc"}.')

@@ -7,7 +7,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import torch
-from scipy.stats import pearsonr, spearmanr
+from scipy.stats import linregress, pearsonr, spearmanr
 from sklearn.metrics import jaccard_score, mean_absolute_error, mean_squared_error, r2_score
 
 
@@ -24,9 +24,12 @@ def predict_abundance(model, graph, device) -> tuple[np.ndarray, np.ndarray]:
 def compute_metrics(labels: np.ndarray, preds: np.ndarray) -> dict[str, float]:
     if len(np.unique(preds)) == 1 or len(np.unique(labels)) == 1:
         pearson_corr = spearman_corr = 0.0
+        ols_slope = 0.0
     else:
         pearson_corr, _ = pearsonr(labels, preds)
         spearman_corr, _ = spearmanr(labels, preds)
+        # Ordinary least-squares slope for true ~ predicted.
+        ols_slope = float(linregress(preds, labels).slope)
 
     safe_labels = np.clip(labels, 0, None)
     safe_preds = np.clip(preds, 0, None)
@@ -50,6 +53,7 @@ def compute_metrics(labels: np.ndarray, preds: np.ndarray) -> dict[str, float]:
         "R2": float(r2_score(labels, preds)),
         "MSE": float(mean_squared_error(labels, preds)),
         "MAE": float(mean_absolute_error(labels, preds)),
+        "OLS_Slope": float(ols_slope),
         "Cont_Jac": float(cont_jac),
         "Bin_Jac": float(bin_jac),
     }

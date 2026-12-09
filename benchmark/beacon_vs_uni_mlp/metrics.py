@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
-from scipy.stats import pearsonr, spearmanr
+from scipy.stats import linregress, pearsonr, spearmanr
 from sklearn.metrics import jaccard_score, mean_absolute_error, mean_squared_error, r2_score
 
 
@@ -20,6 +20,7 @@ def compute_abundance_metrics(labels: np.ndarray, preds: np.ndarray) -> dict[str
             "R2": 0.0,
             "MSE": 0.0,
             "MAE": 0.0,
+            "OLS_Slope": 0.0,
             "Cont_Jac": 0.0,
             "Bin_Jac": 0.0,
             "n_spots": int(len(labels)),
@@ -27,9 +28,11 @@ def compute_abundance_metrics(labels: np.ndarray, preds: np.ndarray) -> dict[str
 
     if len(np.unique(preds)) == 1 or len(np.unique(labels)) == 1:
         pearson_corr = spearman_corr = 0.0
+        ols_slope = 0.0
     else:
         pearson_corr, _ = pearsonr(labels, preds)
         spearman_corr, _ = spearmanr(labels, preds)
+        ols_slope = float(linregress(preds, labels).slope)
 
     safe_labels = np.clip(labels, 0, None)
     safe_preds = np.clip(preds, 0, None)
@@ -53,6 +56,7 @@ def compute_abundance_metrics(labels: np.ndarray, preds: np.ndarray) -> dict[str
         "R2": float(r2_score(labels, preds)),
         "MSE": float(mean_squared_error(labels, preds)),
         "MAE": float(mean_absolute_error(labels, preds)),
+        "OLS_Slope": float(ols_slope),
         "Cont_Jac": float(cont_jac),
         "Bin_Jac": float(bin_jac),
         "n_spots": int(len(labels)),
@@ -74,7 +78,7 @@ def summarize_metrics(rows: list[dict], group_key: str) -> list[dict]:
             "cell_type": cell_type,
             "n_samples": len(group),
         }
-        for key in ["Pearson", "Spearman", "R2", "MSE", "MAE", "Cont_Jac", "Bin_Jac"]:
+        for key in ["Pearson", "Spearman", "R2", "MSE", "MAE", "OLS_Slope", "Cont_Jac", "Bin_Jac"]:
             out[f"{key}_mean"] = float(np.mean([g[key] for g in group]))
         summary.append(out)
     return summary

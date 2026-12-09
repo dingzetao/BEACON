@@ -25,7 +25,7 @@ histogene:
   dropout: 0.1
   lr: 0.00001
   epochs: 350
-  seed: 12000
+  seed: 1
   n_pos: 128
   n_genes: 1
   precision: bf16-mixed

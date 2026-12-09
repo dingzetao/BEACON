@@ -4,7 +4,7 @@
 #
 # Sample split (as in the paper):
 #   Train: ST1, ST2, ST3, BC_B1, BC_C1, BC_D1
-#   Val:   ST4, BC_A1
+#   Test:  ST4, BC_A1
 
 features:
   target_column: q05cell_abundance_w_sf_Tumor_EGFR
@@ -93,11 +93,11 @@ infer_visium:
       image: /path/to/BC_D1.jpg
       positions: /path/to/BC_D1/tissue_positions.csv
     - name: ST4
-      split: Val
+      split: Test
       image: /path/to/ST4.tif
       positions: /path/to/ST4/spatial/tissue_positions_list.csv
     - name: BC_A1
-      split: Val
+      split: Test
       image: /path/to/BC_A1.jpg
       positions: /path/to/BC_A1/tissue_positions.csv
 

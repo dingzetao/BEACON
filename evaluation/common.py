@@ -216,7 +216,8 @@ def print_metric_line(sample: str, metrics: dict) -> None:
     print(
         f"  {sample}: Pearson={metrics['Pearson']:.4f} "
         f"Spearman={metrics['Spearman']:.4f} "
-        f"MAE={metrics['MAE']:.4f} R2={metrics['R2']:.4f}"
+        f"MAE={metrics['MAE']:.4f} OLS_Slope={metrics['OLS_Slope']:.4f} "
+        f"R2={metrics['R2']:.4f}"
     )
 
 

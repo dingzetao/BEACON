@@ -16,7 +16,7 @@ Vendor modules: `../hist2st/`.
 | Bake / lamb | 0 / 0 |
 | Precision | fp32 (`32-true`) |
 | Gradient clip | 1.0 |
-| Seed | 12000 |
+| Seed | 1 |
 
 These values were not tuned on ST4 or BC_A1. Use a full GPU.
 

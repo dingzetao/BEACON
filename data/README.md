@@ -16,7 +16,7 @@ data/
 Paper Visium samples used in the example configs:
 
 - **Train:** ST1, ST2, ST3, BC_B1, BC_C1, BC_D1  
-- **Val:** ST4, BC_A1  
+- **Held-out test:** ST4, BC_A1  
 
 Feature files should be named `{sample}_UNI_features.csv` (for example `ST1_UNI_features.csv`).
 
@@ -26,7 +26,7 @@ Feature files should be named `{sample}_UNI_features.csv` (for example `ST1_UNI_
 |---|---|
 | Toy features (`data/toy/`) | `python scripts/make_toy_demo.py` |
 | UNI feature CSVs | `scripts/01_extract_uni_features.py` / `02_relabel_features.py` |
-| TMA core images | Local de-arrayed H&E cores |
+| TMA core images | 2-mm cores de-arrayed in QuPath (v0.5.0), then saved as individual H&E images under `tma_cores/` |
 | Visium H&E / positions / cell2location tables | Study data used by the YAML configs |
 
 The paths in `configs/example_Tumor_EGFR.yaml` and `configs/example_Mac_EREG.yaml` are placeholders (`/path/to/...`). Point them to your local files before running the full pipeline.

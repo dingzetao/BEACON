@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import numpy as np
-from scipy.stats import pearsonr, spearmanr
+from scipy.stats import linregress, pearsonr, spearmanr
 from sklearn.metrics import jaccard_score, mean_absolute_error, mean_squared_error, r2_score
 
 
@@ -49,6 +49,7 @@ def compute_abundance_metrics(labels: np.ndarray, preds: np.ndarray) -> dict[str
         "R2": float(r2_score(labels, preds)),
         "MSE": float(mean_squared_error(labels, preds)),
         "MAE": float(mean_absolute_error(labels, preds)),
+        "OLS_Slope": float(ols_slope),
         "Cont_Jac": float(cont_jac),
         "Bin_Jac": float(bin_jac),
         "n_spots": int(len(labels)),
@@ -69,7 +70,7 @@ def summarize_metrics(rows: list[dict], group_key: str) -> list[dict]:
             "cell_type": cell_type,
             "n_samples": len(group),
         }
-        for key in ["Pearson", "Spearman", "R2", "MSE", "MAE", "Cont_Jac", "Bin_Jac"]:
+        for key in ["Pearson", "Spearman", "R2", "MSE", "MAE", "OLS_Slope", "Cont_Jac", "Bin_Jac"]:
             out[f"{key}_mean"] = float(np.mean([g[key] for g in group]))
         summary.append(out)
     return summary

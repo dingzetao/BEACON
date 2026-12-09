@@ -34,7 +34,7 @@ python -m evaluation.loocv --niche both
 
 ### Leave-one-dataset-out (LODO)
 
-In-house slides are ST1–ST4. Public slides are BC_A1–D1.
+In-house slides are ST1–ST4. Public slides are BC_A1–D1 (GEO cohort; paper aliases use the BC_ prefix).
 
 - `ST_to_BC`: train ST1–ST4, test BC_A1–D1
 - `BC_to_ST`: train BC_A1–D1, test ST1–ST4

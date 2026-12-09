@@ -75,7 +75,7 @@ def build_model(h: dict) -> HisToGene:
 
 def train_one(cfg: dict, cell_type: str) -> Path:
     h = dict(cfg["histogene"])
-    seed = int(h.get("seed", 12000))
+    seed = int(h.get("seed", 1))
     set_seed(seed)
 
     prepared = cfg["_prepared_dir"] / cell_type
